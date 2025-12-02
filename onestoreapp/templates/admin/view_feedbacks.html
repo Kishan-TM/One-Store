@@ -1,0 +1,34 @@
+{% extends 'admin/admin_index.html' %}  <!-- Adjust to your actual admin base template -->
+{% block content %}
+<div class="container mt-4"><BR><BR><BR><BR><BR>
+    <h2 class="mb-4">User Feedbacks</h2>
+    
+    {% if feedbacks %}
+        <div class="list-group">
+            {% for feedback in feedbacks %}
+            <div class="list-group-item">
+                <h5 class="mb-1">{{ feedback.user.username }} 
+                    <span class="text-warning">
+                        {% for i in "12345"|make_list %}
+                            {% if forloop.counter <= feedback.rating %}
+                                <i class="fa fa-star"></i>
+                            {% else %}
+                                <i class="fa fa-star text-secondary"></i>
+                            {% endif %}
+                        {% endfor %}
+                    </span>
+                </h5>
+                <p class="mb-1">{{ feedback.feedback }}</p>
+                <small class="text-muted">Submitted on {{ feedback.created_at|date:"F j, Y, g:i a" }}</small>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No feedbacks submitted yet.</p>
+    {% endif %}
+</div>
+
+<!-- FontAwesome for stars -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+{% endblock %}

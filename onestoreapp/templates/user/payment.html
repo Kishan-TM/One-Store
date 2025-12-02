@@ -1,0 +1,118 @@
+{% extends 'user/user_index.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h3 class="mb-4">Make Payment</h3>
+
+    <div class="mb-3">
+        <strong>Order IDs:</strong>
+        {% for order in orders %}
+            <span class="badge bg-primary">{{ order.id }}</span>
+        {% empty %}
+            <p>No orders found.</p>
+        {% endfor %}
+    </div>
+
+    <div class="mb-3">
+        <strong>Total Amount:</strong> ₹{{ total_amount }}
+    </div>
+
+    <form method="POST" action="{% url 'process_payment' %}" onsubmit="return validatePaymentForm()">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label>Payment Method</label>
+            <select name="method" class="form-control" id="method" required onchange="toggleFields()">
+                <option value="">-- Select --</option>
+                <option value="UPI">UPI</option>
+                <option value="Card">Card</option>
+            </select>
+        </div>
+
+        <div id="upiFields" class="form-group mt-3" style="display: none;">
+            <label>UPI ID</label>
+            <input type="text" name="upi_id" class="form-control">
+        </div>
+
+        <div id="cardFields" style="display: none;">
+            <div class="form-group mt-3">
+                <label>Cardholder Name</label>
+                <input type="text" name="cardholder_name" class="form-control">
+            </div>
+            <div class="form-group mt-3">
+                <label>Card Number</label>
+                <input type="text" name="card_number" class="form-control">
+            </div>
+            <div class="form-group mt-3">
+                <label>Expiry (MM/YY)</label>
+                <input type="text" name="card_expiry" class="form-control">
+            </div>
+            <div class="form-group mt-3">
+                <label>CVV</label>
+                <input type="text" name="card_cvv" class="form-control">
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-dark mt-4">Pay Now</button>
+    </form>
+</div>
+
+<script>
+function toggleFields() {
+    const method = document.getElementById("method").value;
+    document.getElementById("upiFields").style.display = method === "UPI" ? "block" : "none";
+    document.getElementById("cardFields").style.display = method === "Card" ? "block" : "none";
+}
+
+function validatePaymentForm() {
+    const method = document.getElementById("method").value;
+
+    if (!method) {
+        alert("Please select a payment method.");
+        return false;
+    }
+
+    if (method === "UPI") {
+        const upi = document.querySelector("input[name='upi_id']").value.trim();
+        if (!upi) {
+            alert("Please enter your UPI ID.");
+            return false;
+        }
+    }
+
+    if (method === "Card") {
+        const name = document.querySelector("input[name='cardholder_name']").value.trim();
+        const number = document.querySelector("input[name='card_number']").value.trim();
+        const expiry = document.querySelector("input[name='card_expiry']").value.trim();
+        const cvv = document.querySelector("input[name='card_cvv']").value.trim();
+
+        if (!name || !number || !expiry || !cvv) {
+            alert("Please fill in all card details.");
+            return false;
+        }
+
+        // Validate card number: exactly 16 digits
+        const cardNumberPattern = /^\d{16}$/;
+        if (!cardNumberPattern.test(number)) {
+            alert("Card number must be exactly 16 digits.");
+            return false;
+        }
+
+        // Validate CVV: exactly 3 digits
+        const cvvPattern = /^\d{3}$/;
+        if (!cvvPattern.test(cvv)) {
+            alert("CVV must be exactly 3 digits.");
+            return false;
+        }
+
+        // Validate expiry format MM/YY
+        const expiryPattern = /^(0[1-9]|1[0-2])\/\d{2}$/;
+        if (!expiryPattern.test(expiry)) {
+            alert("Expiry must be in MM/YY format.");
+            return false;
+        }
+    }
+
+    return true;
+}
+</script>
+{% endblock %}

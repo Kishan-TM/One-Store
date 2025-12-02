@@ -1,0 +1,116 @@
+{% extends 'store/store_index.html' %}
+{% block content %}
+<div class="container mt-4"><BR><BR><BR><BR>
+    <h2>Pending Orders</h2>
+
+    <div class="message-container">
+        {% if messages %}
+            {% for message in messages %}
+                {% if 'success' in message.tags %}
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <!-- <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button> -->
+                    </div>
+                {% else %}
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <!-- <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button> -->
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <div class="table-responsive mt-3">
+        <table class="table table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Order ID</th>
+                    <th>Product</th>
+                    <th>Customer</th>
+                    <th>Quantity</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>#{{ order.id }}</td>
+                    <td>{{ order.product.name }}</td>
+                    <td>{{ order.user.username }}</td>
+                    <td>{{ order.quantity }}</td>
+                    <td>₹{{ order.total_amount }}</td>
+                    <td>
+                        <span class="badge bg-warning">{{ order.status }}</span>
+                    </td>
+                    <td>{{ order.created_at|date:"d M Y H:i" }}</td>
+                    <td>
+                        <form method="post" action="{% url 'confirm_order' order.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-success">Confirm</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="text-center">No pending orders found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<style>
+    .message-container {
+        position: fixed;
+        bottom: 10px;
+        left: 10px;
+        z-index: 1055;
+        max-width: 300px;
+        width: 300px;
+    }
+
+    .message-container .alert {
+        margin-bottom: 10px;
+        padding: 10px 15px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .alert-success {
+        background-color : #0eb134 !important;
+        color: #ffffff !important;
+        border-color: #0ab532 !important;
+    }
+
+    .alert-danger {
+        background-color: #e50b1d !important;
+        color: #eeeeee !important;
+        border-color: #df0f24 !important;
+    }
+
+    .alert-warning {
+        background-color: #fff3cd !important;
+        color: #856404 !important;
+        border-color: #ffeeba !important;
+    }
+</style>
+<!-- Auto-Fade JavaScript -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Select all alerts
+        const alerts = document.querySelectorAll('.alert');
+
+        // Set a timeout to fade out alerts after 5 seconds
+        alerts.forEach(function(alert) {
+            setTimeout(function() {
+                alert.classList.add('fade');
+                setTimeout(function() {
+                    alert.remove();
+                }, 500); // Wait for fade-out animation
+            }, 5000); // 5 seconds
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,154 @@
+{% extends 'admin/admin_index.html' %}
+{% block content %}
+<div class="container mt-5">
+    <br><br><br>
+    <h2 class="text-center">Add Categories &amp; Subcategories</h2>
+
+    <!-- Display messages -->
+    <div class="message-container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{% if 'success' in message.tags %}success{% else %}danger{% endif %} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <div class="row mt-4">
+        <!-- Add Category Card -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow">
+                <div class="card-body">
+                    <h4 class="card-title">Add Category</h4>
+                    <form method="post" action="{% url 'add_category' %}">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="categoryName" class="form-label">Category Name</label>
+                            <input type="text" name="category_name" class="form-control" id="categoryName" placeholder="Enter Category Name" required>
+                        </div>
+                        <button type="submit" class="btn btn-dark">Add Category</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Add Subcategory Card -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow">
+                <div class="card-body">
+                    <h4 class="card-title">Add Subcategory</h4>
+                    <form method="post" action="{% url 'add_subcategory' %}">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="parentCategory" class="form-label">Select Parent Category</label>
+                            <select name="parent_category" class="form-control" id="parentCategory" required>
+                                {% for category in categories %}
+                                    <option value="{{ category.id }}">{{ category.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="subcategoryName" class="form-label">Subcategory Name</label>
+                            <input type="text" name="subcategory_name" class="form-control" id="subcategoryName" placeholder="Enter Subcategory Name" required>
+                        </div>
+                        <button type="submit" class="btn btn-dark">Add Subcategory</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-5">
+        <h2 class="mb-4 text-center">Categories & Subcategories</h2>
+    
+        <div class="row">
+            {% for category in categories %}
+            <div class="col-md-6">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body p-0">
+                        <div class="bg-dark text-white p-3 d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">{{ category.name }}</h5>
+                            <div>
+                                <a href="{% url 'edit_category' category.id %}" class="btn btn-sm btn-warning">Edit</a>
+                                <form method="post" action="{% url 'delete_category' category.id %}" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+    
+                        {% if category.subcategories.all %}
+                        <ul class="list-group list-group-flush">
+                            {% for subcategory in category.subcategories.all %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                {{ subcategory.name }}
+                                <div>
+                                    <a href="{% url 'edit_subcategory' subcategory.id %}" class="btn btn-sm btn-warning">Edit</a>
+                                    <form method="post" action="{% url 'delete_subcategory' subcategory.id %}" style="display:inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    </form>
+                                </div>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        {% else %}
+                        <p class="text-muted p-3">No Subcategories</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">No categories found.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    
+</div>
+    
+
+<style>
+    .message-container {
+        position: fixed;
+        bottom: 10px;
+        left: 10px;
+        z-index: 1055;
+        max-width: 300px;
+        width: 300px;
+    }
+
+    .message-container .alert {
+        margin-bottom: 10px;
+        padding: 10px 15px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .alert-success {
+        background-color: #0eb134 !important;
+        color: #ffffff !important;
+        border-color: #0ab532 !important;
+    }
+    .alert-danger {
+        background-color: #e50b1d !important;
+        color: #eeeeee !important;
+        border-color: #df0f24 !important;
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach(function(alert) {
+            setTimeout(function() {
+                alert.classList.add('fade');
+                setTimeout(function() {
+                    alert.remove();
+                }, 500);
+            }, 5000);
+        });
+    });
+</script>
+{% endblock %}

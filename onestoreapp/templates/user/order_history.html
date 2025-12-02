@@ -1,0 +1,168 @@
+{% extends 'user/user_index.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Your Orders</h2>
+
+    <div class="message-container">
+        {% if messages %}
+            {% for message in messages %}
+                {% if 'success' in message.tags %}
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        {{ message }}
+                    </div>
+                {% else %}
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        {{ message }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <div class="table-responsive mt-4">
+        <table class="table table-bordered ">
+            <thead class="table-dark">
+                <tr>
+                    <th>Order ID</th>
+                    <th>Product</th>
+                    <th>Store</th>
+                    <th>Date</th>
+                    <th>Quantity</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>#{{ order.id }}</td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            {% if order.product.images.first %}
+                                <img src="{{ order.product.images.first.image.url }}" 
+                                     class="img-thumbnail me-2" 
+                                     style="width: 50px; height: 50px; object-fit: cover;">
+                            {% endif %}
+                            {{ order.product.name }}
+                        </div>
+                    </td>
+                    <td>{{ order.product.store.name }}</td>
+                    <td>{{ order.created_at|date:"d M Y" }}</td>
+                    <td>{{ order.quantity }}</td>
+                    <td>₹{{ order.total_amount }}</td>
+                    <td>
+                        <span class="badge 
+                            {% if order.status == 'Completed' %}bg-success
+                            {% elif order.status == 'Cancelled' %}bg-danger
+                            {% elif order.status == 'Pending' %}bg-info
+                            {% elif order.status == 'Processing' %}bg-primary
+                            {% else %}bg-secondary{% endif %}">
+                            {{ order.status }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if order.status == 'Pending' %}
+                        <button class="btn btn-sm btn-outline-danger" 
+                                data-bs-toggle="modal" 
+                                data-bs-target="#cancelModal{{ order.id }}">
+                            Cancel
+                        </button>
+
+                        <!-- Cancel Modal -->
+                        <div class="modal fade" id="cancelModal{{ order.id }}" tabindex="-1" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Cancel Order #{{ order.id }}</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <p>Are you sure you want to cancel this order?</p>
+                                        <p><strong>Product:</strong> {{ order.product.name }}</p>
+                                        <p><strong>Quantity:</strong> {{ order.quantity }}</p>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <form method="post" action="{% url 'cancel_order' order.id %}">
+                                            {% csrf_token %}
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            <button type="submit" class="btn btn-danger">Confirm Cancel</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% elif order.status == 'Completed' %}
+                        <a href="{% url 'add_review' order.product.id %}" class="btn btn-sm btn-outline-primary">
+                            Review & Rating
+                        </a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center py-4">
+                        <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+                        <h5>No orders found</h5>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .message-container {
+        position: fixed;
+        bottom: 10px;
+        left: 10px;
+        z-index: 1055;
+        max-width: 300px;
+        width: 300px;
+    }
+
+    .message-container .alert {
+        margin-bottom: 10px;
+        padding: 10px 15px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .alert-success {
+        background-color: #0eb134 !important;
+        color: #ffffff !important;
+        border-color: #0ab532 !important;
+    }
+
+    .alert-danger {
+        background-color: #e50b1d !important;
+        color: #eeeeee !important;
+        border-color: #df0f24 !important;
+    }
+
+    .alert-warning {
+        background-color: #fff3cd !important;
+        color: #856404 !important;
+        border-color: #ffeeba !important;
+    }
+</style>
+<!-- Auto-Fade JavaScript -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Select all alerts
+        const alerts = document.querySelectorAll('.alert');
+
+        // Set a timeout to fade out alerts after 5 seconds
+        alerts.forEach(function(alert) {
+            setTimeout(function() {
+                alert.classList.add('fade');
+                setTimeout(function() {
+                    alert.remove();
+                }, 500); // Wait for fade-out animation
+            }, 5000); // 5 seconds
+        });
+    });
+</script>
+{% endblock %}

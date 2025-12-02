@@ -1,0 +1,154 @@
+{% extends "user/user_index.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="message-container">
+        {% if messages %}
+        {% for message in messages %}
+        {% if 'success' in message.tags %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ message }}
+        </div>
+        {% else %}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            {{ message }}
+        </div>
+        {% endif %}
+        {% endfor %}
+        {% endif %}
+    </div>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <!-- Profile Card -->
+                <div class="profile-card shadow-lg rounded-4 overflow-hidden">
+                    <div class="card-header text-white text-center py-4" style="background: #0e0e0f;">
+                        <h2 class="mb-0">{{ user.username }}</h2>
+                        <small>Joined on {{ user.created_at|date:"F d, Y" }}</small>
+                    </div>
+                    <div class="card-body p-4 bg-light profile-info">
+                        <div class="row info-row">
+                            <div class="col-sm-4 label"><i class="bi bi-envelope-fill me-2"></i>Email:</div>
+                            <div class="col-sm-8 value">{{ user.email }}</div>
+                        </div>
+                        <div class="row info-row">
+                            <div class="col-sm-4 label"><i class="bi bi-telephone-fill me-2"></i>Phone:</div>
+                            <div class="col-sm-8 value">{{ user.phone }}</div>
+                        </div>
+                        <div class="row info-row">
+                            <div class="col-sm-4 label"><i class="bi bi-geo-alt-fill me-2"></i>Address:</div>
+                            <div class="col-sm-8 value">{{ user.address }}</div>
+                        </div>
+                        <div class="row info-row">
+                            <div class="col-sm-4 label"><i class="bi bi-123 me-2"></i>Pincode:</div>
+                            <div class="col-sm-8 value">{{ user.pincode }}</div>
+                        </div>
+                        <div class="row info-row">
+                            <div class="col-sm-4 label"><i class="bi bi-map-fill me-2"></i>Location:</div>
+                            <div class="col-sm-8 value">{{ user.location }}</div>
+                        </div>
+                    </div>
+                    <div class="card-footer text-center bg-white py-3">
+                        <a href="{% url 'edit_account' user.id %}" class="btn btn-dark rounded-pill px-4">Edit Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+<!-- Styles -->
+<style>
+    .profile-info .info-row {
+        padding: 12px 0;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .profile-info .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .profile-info .label {
+        font-weight: 600;
+        color: #555;
+        display: flex;
+        align-items: center;
+    }
+
+    .profile-info .value {
+        font-weight: 500;
+        color: #212529;
+    }
+
+    .profile-info i {
+        color: #0d6efd;
+    }
+
+    .message-container {
+        position: fixed;
+        bottom: 10px;
+        left: 10px;
+        z-index: 1055;
+        max-width: 300px;
+        width: 300px;
+    }
+
+    .message-container .alert {
+        margin-bottom: 10px;
+        padding: 10px 15px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+        border-radius: 0.75rem;
+    }
+
+    .alert-success {
+        background-color: #0eb134 !important;
+        color: #ffffff !important;
+        border-color: #0ab532 !important;
+    }
+
+    .alert-danger {
+        background-color: #e50b1d !important;
+        color: #eeeeee !important;
+        border-color: #df0f24 !important;
+    }
+
+    .card {
+        border-radius: 1rem !important;
+        background: linear-gradient(to right, #f8f9fa, #e9ecef);
+    }
+
+    table th {
+        width: 150px;
+    }
+
+    @media (max-width: 576px) {
+
+        table th,
+        table td {
+            display: block;
+            width: 100%;
+        }
+
+        table tr {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+    }
+</style>
+
+<!-- Auto-Fade JavaScript -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach(function (alert) {
+            setTimeout(function () {
+                alert.classList.add('fade');
+                setTimeout(function () {
+                    alert.remove();
+                }, 500);
+            }, 5000);
+        });
+    });
+</script>
+{% endblock %}

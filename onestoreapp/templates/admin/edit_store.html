@@ -1,0 +1,47 @@
+{% extends 'admin/admin_index.html' %}
+{% block content %}
+
+<div class="container mt-5"><BR><BR><BR>
+    <div class="card mb-5">
+        <div class="card-header bg-dark text-white">Edit Store</div>
+        <div class="card-body">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-md-6">
+                    <label>Store Name</label>
+                    <input type="text" class="form-control" name="name" value="{{ store.name }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label>Email</label>
+                    <input type="email" class="form-control" name="email" value="{{ store.email }}" required>
+                </div>
+                <div class="col-md-6 mt-3">
+                    <label>Password</label>
+                    <input type="text" class="form-control" name="password" value="{{ store.password }}" required>
+                </div>
+                <div class="col-md-6 mt-3">
+                    <label>Phone</label>
+                    <input type="text" class="form-control" name="phone" value="{{ store.phone }}" required>
+                </div>
+                <div class="col-md-6 mt-3">
+                    <label>Location</label>
+                    <input type="text" class="form-control" name="location" value="{{ store.location }}" required>
+                </div>
+                <div class="col-md-6 mt-3">
+                    <label>Pincode</label>
+                    <input type="number" class="form-control" name="pincode" value="{{ store.pincode }}" required>
+                </div>
+                <div class="col-md-12 mt-3">
+                    <label>Address</label>
+                    <textarea class="form-control" name="address" rows="2">{{ store.address }}</textarea>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-dark mt-4">Update Store</button>
+            <a href="{% url 'manage_store' %}" class="btn btn-dark mt-4">Cancel</a>
+        </form>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

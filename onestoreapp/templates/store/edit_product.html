@@ -1,0 +1,33 @@
+{% extends 'store/store_index.html' %}
+
+{% block content %}
+<div class="container mt-5"><BR><BR><BR>
+    <div class="card h-100 shadow">
+        <div class="card-body">
+            <h4 class="card-title mb-4">Edit Product</h4>
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="product_id" value="{{ product.id }}">
+
+                <div class="mb-3">
+                    <label class="form-label">Price</label>
+                    <input type="number" name="price" class="form-control" value="{{ product.price }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Quantity</label>
+                    <input type="number" name="quantity" class="form-control" value="{{ product.quantity }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Order Preference</label>
+                    <input type="number" name="order_preference" class="form-control" value="{{ product.order_preference }}" required>
+                </div>
+
+                <button type="submit" name="save" class="btn btn-dark">Update Product</button>
+                <a href="{% url 'store_products' %}" class="btn btn-dark ms-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

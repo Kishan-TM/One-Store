@@ -1,0 +1,48 @@
+{% extends "user/user_index.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow rounded-4">
+                <div class="card-header bg-dark text-white text-center py-3">
+                    <h4 class="mb-0">Edit Account Details</h4>
+                </div>
+                <div class="card-body p-4 bg-light">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label>Username</label>
+                            <input type="text" name="username" value="{{ user.username }}" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Email</label>
+                            <input type="email" name="email" value="{{ user.email }}" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Phone</label>
+                            <input type="text" name="phone" value="{{ user.phone }}" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label>Address</label>
+                            <textarea name="address" class="form-control" rows="3">{{ user.address }}</textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label>Pincode</label>
+                            <input type="number" name="pincode" value="{{ user.pincode }}" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Location</label>
+                            <input type="text" name="location" value="{{ user.location }}" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Password</label>
+                            <input type="password" name="password" class="form-control" value="{{ user.password }}">
+                        </div>
+                        <button type="submit" class="btn btn-dark w-100">Update</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

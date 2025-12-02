@@ -1,0 +1,41 @@
+{% extends 'store/store_index.html' %}
+{% block content %}
+<br>
+<br>
+<br>
+<br>
+<div class="container mt-4">
+    <h2>Order #{{ order.id }} Details</h2>
+
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5 class="card-title">Customer Info</h5>
+            <p><strong>Name:</strong> {{ order.user.first_name }} {{ order.user.last_name }}</p>
+            <p><strong>Email:</strong> {{ order.user.email }}</p>
+            <p><strong>Phone:</strong> {{ order.user.phone }}</p>
+        </div>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5 class="card-title">Product Details</h5>
+            <p><strong>Product:</strong> {{ order.product.name }}</p>
+            <p><strong>Quantity:</strong> {{ order.quantity }}</p>
+            <p><strong>Total Amount:</strong> ₹{{ order.total_amount }}</p>
+            <p><strong>Status:</strong> 
+                <span class="badge 
+                    {% if order.status == 'Delivered' %}bg-success
+                    {% elif order.status == 'Cancelled' %}bg-danger
+                    {% elif order.status == 'Shipped' %}bg-info
+                    {% elif order.status == 'Processing' %}bg-primary
+                    {% else %}bg-secondary{% endif %}">
+                    {{ order.status }}
+                </span>
+            </p>
+            <p><strong>Ordered On:</strong> {{ order.created_at|date:"d M Y, h:i A" }}</p>
+        </div>
+    </div>
+
+    <a href="{% url 'seller_notifications' %}" class="btn btn-secondary mt-3">Back to Notifications</a>
+</div>
+{% endblock %}

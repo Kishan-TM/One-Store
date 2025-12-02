@@ -1,0 +1,173 @@
+{% extends 'admin/admin_index.html' %}
+{% block content %}
+{% if is_pdf %}
+<style>
+    nav, footer, .download-btn {
+        display: none !important;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #f2f2f2;
+    }
+
+    .section-title {
+        font-size: 20px;
+        margin-top: 30px;
+        margin-bottom: 10px;
+    }
+</style>
+{% endif %}
+<div class="container mt-5">
+    <br><br><br><br>
+    <h2 class="mb-4 text-center fw-bold text-dark">Order Reports</h2>
+
+    <!-- Download Button -->
+    {% if not is_pdf %} 
+    <div class="d-flex justify-content-end mb-4">
+        <a href="{% url 'download_order_report_pdf' %}" class="btn btn-dark shadow">
+            <i class="fas fa-file-download"></i> Download PDF
+        </a>
+    </div>
+    {% endif %}
+
+    <!-- Completed Orders -->
+    <div class="card mb-5 shadow-sm">
+        <div class="card-header bg-dark text-white fw-bold">
+            1. Completed Orders
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered  align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>User</th>
+                            <th>Product</th>
+                            <th>Store</th>
+                            <th>Qty</th>
+                            <th>Total</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in completed_orders %}
+                        <tr>
+                            <td>{{ order.user.username }}</td>
+                            <td>{{ order.product.name }}</td>
+                            <td>{{ order.product.store.name }}</td>
+                            <td>{{ order.quantity }}</td>
+                            <td>₹{{ order.total_amount }}</td>
+                            <td>{{ order.created_at }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Orders -->
+    <div class="card mb-5 shadow-sm">
+        <div class="card-header bg-dark text-white fw-bold">
+            2. New Orders (Pending)
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>User</th>
+                            <th>Product</th>
+                            <th>Store</th>
+                            <th>Qty</th>
+                            <th>Total</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in pending_orders %}
+                        <tr>
+                            <td>{{ order.user.username }}</td>
+                            <td>{{ order.product.name }}</td>
+                            <td>{{ order.product.store.name }}</td>
+                            <td>{{ order.quantity }}</td>
+                            <td>₹{{ order.total_amount }}</td>
+                            <td>{{ order.created_at }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shop-wise New Orders -->
+    <div class="card mb-5 shadow-sm">
+        <div class="card-header bg-dark text-white fw-bold">
+            3. Shop-wise Report of New Orders
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Store</th>
+                            <th>Total New Orders</th>
+                            <th>Total Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for shop in shop_new_orders %}
+                        <tr>
+                            <td>{{ shop.product__store__name }}</td>
+                            <td>{{ shop.total_orders }}</td>
+                            <td>₹{{ shop.total_amount }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shop-wise Completed Orders -->
+    <div class="card mb-5 shadow-sm">
+        <div class="card-header bg-dark text-white fw-bold">
+            4. Shop-wise Report of Completed Orders
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Store</th>
+                            <th>Total Completed Orders</th>
+                            <th>Total Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for shop in shop_completed_orders %}
+                        <tr>
+                            <td>{{ shop.product__store__name }}</td>
+                            <td>{{ shop.total_orders }}</td>
+                            <td>₹{{ shop.total_amount }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

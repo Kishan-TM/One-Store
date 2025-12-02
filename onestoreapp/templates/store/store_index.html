@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <title>Hexashop Ecommerce HTML CSS Template</title>
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" type="text/css" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="/static/css/font-awesome.css">
+    <link rel="stylesheet" href="/static/css/templatemo-hexashop.css">
+    <link rel="stylesheet" href="/static/css/owl-carousel.css">
+    <link rel="stylesheet" href="/static/css/lightbox.css">
+</head>
+
+<body>
+    <!-- ***** Header Area Start ***** -->
+    <header class="header-area header-sticky">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="main-nav">
+                        <!-- ***** Logo Start ***** -->
+                        <a href="{% url 'store_index' %}" class="logo" style="color: black;">ONE STORE</a>
+                        <!-- ***** Logo End ***** -->
+                        <!-- ***** Menu Start ***** -->
+                        <ul class="nav">
+                            <li class="scroll-to-section"><a href="{% url 'store_index' %}" class="active">Home</a></li>
+                            <li class="scroll-to-section"><a href="{% url 'add_product' %}">Add Products</a></li>
+                            <li class="scroll-to-section"><a href="{% url 'store_products' %}">View Products</a></li>
+                            <!-- <li class="scroll-to-section"><a href="{% url 'store_orders' %}">Manage Orders</a></li>
+                            <li class="scroll-to-section"><a href="{% url 'store_completed_orders' %}">Completed Orders</a></li> -->
+                            <li class="scroll-to-section">
+                                <a href="{% url 'seller_notifications' %}">
+                                    Notifications
+                                    {% if unread_count > 0 %}
+                                        <span class="badge bg-danger rounded-pill">{{ unread_count }}</span>
+                                    {% endif %}
+                                </a>
+                            </li>
+                            <li class="scroll-to-section"><a href="{% url 'logout' %}">Logout</a></li>
+                        </ul>
+                        
+                        <!-- <a class='menu-trigger'>
+                            <span>Menu</span>
+                        </a> -->
+                        <!-- ***** Menu End ***** -->
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- ***** Header Area End ***** -->
+    {% block content %}
+    <div class="message-container">
+        {% if messages %}
+        {% for message in messages %}
+        {% if 'success' in message.tags %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ message }}
+            <!-- <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button> -->
+        </div>
+        {% else %}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            {{ message }}
+            <!-- <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button> -->
+        </div>
+        {% endif %}
+        {% endfor %}
+        {% endif %}
+    </div>
+    <div class="container mt-5"><BR><BR><BR><BR>
+        <!-- <h1>Welcome, {{ admin.name }}!</h1> -->
+        <div class="row">
+            <!-- Add Categories And Subcategories -->
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="/static/images/106393406_10093212.jpg" class="card-img-top" alt="Product Browsing"
+                        style="object-fit: cover; height: 200px;">
+                    <div class="card-body">
+                        <h5 class="card-title">Add Products</h5>
+                        <p class="card-text">Add New Products</p>
+                        <a href="{% url 'add_product' %}" class="btn btn-dark">Add Product</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="/static/images/6505894.jpg" class="card-img-top" alt="Product Browsing"
+                        style="object-fit: cover; height: 200px;">
+                    <div class="card-body">
+                        <h5 class="card-title">View Products</h5>
+                        <p class="card-text">View New Products</p>
+                        <a href="{% url 'store_products' %}" class="btn btn-dark">View Product</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="/static/images/21726898_6505516.jpg" class="card-img-top" alt="Product Browsing"
+                        style="object-fit: cover; height: 200px;">
+                    <div class="card-body">
+                        <h5 class="card-title">Manage Orders</h5>
+                        <p class="card-text">Manage Orders</p>
+                        <a href="{% url 'store_orders' %}" class="btn btn-dark">Mange Orders</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="/static/images/10802148_4529340.jpg" class="card-img-top" alt="Product Browsing"
+                        style="object-fit: cover; height: 200px;">
+                    <div class="card-body">
+                        <h5 class="card-title">Completed Orders</h5>
+                        <p class="card-text">View Completed Orders</p>
+                        <a href="{% url 'store_completed_orders' %}" class="btn btn-dark">Completed Orders</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    {% endblock %}
+    <!-- ***** Footer Start ***** -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="first-item">
+                        <div class="logo">
+                            <!-- <img src="/static/images/white-logo.png" alt="Hexashop ecommerce template"> -->
+                            <h1 href="" class="logo" style="color: rgb(255, 238, 238);">ONE STORE</h1>
+                        </div>
+                        <ul>
+                            <li><a href="#">16501 Collins Ave, Sunny Isles Beach, FL 33160, United States</a></li>
+                            <li><a href="#">hexashop@company.com</a></li>
+                            <li><a href="#">010-020-0340</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <h4>Shopping &amp; Categories</h4>
+                    <ul>
+                        <li><a href="#">Men's Shopping</a></li>
+                        <li><a href="#">Women's Shopping</a></li>
+                        <li><a href="#">Kid's Shopping</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h4>Useful Links</h4>
+                    <ul>
+                        <li><a href="#">Homepage</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Help</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h4>Help &amp; Information</h4>
+                    <ul>
+                        <li><a href="#">Help</a></li>
+                        <li><a href="#">FAQ's</a></li>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Tracking ID</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-12">
+                    <div class="under-footer">
+                        <p>Copyright © 2022 HexaShop Co., Ltd. All Rights Reserved.
+
+                            <br>Design: <a href="https://templatemo.com" target="_parent"
+                                title="free css templates">TemplateMo</a>
+
+                            <br>Distributed By: <a href="https://themewagon.com" target="_blank"
+                                title="free & premium responsive templates">ThemeWagon</a>
+                        </p>
+                        <ul>
+                            <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+                            <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+                            <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
+                            <li><a href="#"><i class="fa fa-behance"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <style>
+        .message-container {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            z-index: 1055;
+            max-width: 300px;
+            width: 300px;
+        }
+
+        .message-container .alert {
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .alert-success {
+            background-color: #0eb134 !important;
+            color: #ffffff !important;
+            border-color: #0ab532 !important;
+        }
+
+        .alert-danger {
+            background-color: #e50b1d !important;
+            color: #eeeeee !important;
+            border-color: #df0f24 !important;
+        }
+
+        .alert-warning {
+            background-color: #fff3cd !important;
+            color: #856404 !important;
+            border-color: #ffeeba !important;
+        }
+    </style>
+
+    <!-- jQuery -->
+    <script src="/static/js/jquery-2.1.0.min.js"></script>
+
+    <!-- Bootstrap -->
+    <script src="/static/js/popper.js"></script>
+    <script src="/static/js/bootstrap.min.js"></script>
+
+    <!-- Plugins -->
+    <script src="/static/js/owl-carousel.js"></script>
+    <script src="/static/js/accordions.js"></script>
+    <script src="/static/js/datepicker.js"></script>
+    <script src="/static/js/scrollreveal.min.js"></script>
+    <script src="/static/js/waypoints.min.js"></script>
+    <script src="/static/js/jquery.counterup.min.js"></script>
+    <script src="/static/js/imgfix.min.js"></script>
+    <script src="/static/js/slick.js"></script>
+    <script src="/static/js/lightbox.js"></script>
+    <script src="/static/js/isotope.js"></script>
+
+    <!-- Global Init -->
+    <script src="/static/js/custom.js"></script>
+
+    <script>
+        $(function () {
+            var selectedClass = "";
+            $("p").click(function () {
+                selectedClass = $(this).attr("data-rel");
+                $("#portfolio").fadeTo(50, 0.1);
+                $("#portfolio div").not("." + selectedClass).fadeOut();
+                setTimeout(function () {
+                    $("." + selectedClass).fadeIn();
+                    $("#portfolio").fadeTo(50, 1);
+                }, 500);
+            });
+        });
+    </script>
+    <!-- Auto-Fade JavaScript -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Select all alerts
+            const alerts = document.querySelectorAll('.alert');
+
+            // Set a timeout to fade out alerts after 5 seconds
+            alerts.forEach(function (alert) {
+                setTimeout(function () {
+                    alert.classList.add('fade');
+                    setTimeout(function () {
+                        alert.remove();
+                    }, 500); // Wait for fade-out animation
+                }, 5000); // 5 seconds
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

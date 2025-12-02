@@ -1,0 +1,33 @@
+{% extends 'user/user_index.html' %}
+{% block content %}
+<div class="container mt-4"><BR>
+    <h2 class="mb-4">Find Stores by Location</h2>
+
+    <form method="get" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="location" class="form-control" placeholder="Enter location" value="{{ selected_location }}">
+            <button type="submit" class="btn btn-dark">Search</button>
+        </div>
+    </form>
+
+    {% if stores %}
+        <div class="row">
+            {% for store in stores %}
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ store.name }}</h5>
+                            <p class="card-text"><strong>Location:</strong> {{ store.location }}</p>
+                            <p class="card-text"><strong>Phone:</strong> {{ store.phone }}</p>
+                            <p class="card-text"><strong>Email:</strong> {{ store.email }}</p>
+                            <a href="{% url 'view_store_products' store.id %}" class="btn btn-dark">View Products</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">No stores found for this location.</div>
+    {% endif %}
+</div>
+{% endblock %}

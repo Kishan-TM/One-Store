@@ -1,0 +1,84 @@
+{% extends 'user/user_index.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card h-100 shadow">
+        <div class="card-body">
+            <h4 class="card-title">Write a Review for "{{ product.name }}"</h4>
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group mt-4">
+                    <label>Rating</label>
+                    <div class="star-rating d-flex flex-row justify-content-start">
+                        {% for i in "12345" %}
+                        <input type="radio" id="star{{ i }}" name="rating" value="{{ i }}" required>
+                        <label for="star{{ i }}" title="{{ i }} star{{ i|pluralize }}">
+                            <i class="fas fa-star"></i>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="form-group mt-4">
+                    <label>Review</label>
+                    <textarea name="review" class="form-control" rows="4" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-dark mt-3">Submit Review</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Font Awesome for star icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    .star-rating {
+        direction: ltr;
+    }
+
+    .star-rating input[type="radio"] {
+        display: none;
+    }
+
+    .star-rating label {
+        font-size: 2rem;
+        color: #ccc;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+
+    .star-rating label:hover,
+    .star-rating label:hover ~ label {
+        color: #f7c948;
+    }
+
+    .star-rating input[type="radio"]:checked ~ label {
+        color: #ccc;
+    }
+
+    .star-rating input[type="radio"]:checked + label,
+    .star-rating input[type="radio"]:checked + label ~ label {
+        color: #f7c948;
+    }
+</style>
+
+<script>
+    const stars = document.querySelectorAll('.star-rating input');
+    stars.forEach(star => {
+        star.addEventListener('change', function () {
+            let value = this.value;
+            document.querySelectorAll('.star-rating label').forEach(label => {
+                label.style.color = '#ccc';
+            });
+
+            for (let i = 1; i <= value; i++) {
+                document.querySelector(`#star${i} + label`).style.color = '#f7c948';
+            }
+        });
+    });
+</script>
+{% endblock %}
